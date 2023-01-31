@@ -1,9 +1,12 @@
 ## ER図
 ```mermaid
 erDiagram
-    users ||--o{ chatRooms: "1人のユーザーは0以上のチャットを作成する"
+    users ||--o{ chatRooms: "1人のユーザーは0以上のチャットルームを作成する"
+    users ||--o{ chatMute: ""
     users ||--o{ chatRoomMembers: ""
     chatRooms ||--o{ chatRoomMembers: ""
+    chatRooms ||--o{ message: ""
+    users ||--o{ message: ""
 
     users {
         bigint id PK
@@ -17,13 +20,26 @@ erDiagram
         string name "ルーム名"
         bigint created_by FK
         bool is_public "パブリックか"
-        timestamp created_at
-        timestamp deleted_at
     }
+
+    message {
+        bigint id PK
+        bigint userId FK "投稿したユーザ"
+        bigint chatRoomId FK "投稿したチャンネル"
+        string message "投稿内容"
+        bigint created_by "投稿時刻"
+    }
+
 
     chatRoomMembers {
         bigint charRoomId PK
         bigint userId PK
-        bool is_banned "バンされているか"
+        timestamp ban_until "いつまでバンされるか"
     }
+
+    chatMute {
+        bigint muteUserId PK "ミュートする人"
+        bigint mutedUserId PK "ミュートされる人"
+    }
+
 ```

@@ -47,4 +47,5 @@ erDiagram
 ## ER図(ゲーム)
 ```mermaid
 erDiagram
+    users
 ```

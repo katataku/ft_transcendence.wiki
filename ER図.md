@@ -1,4 +1,4 @@
-## ER図
+## ER図(チャット)
 ```mermaid
 erDiagram
     users ||--o{ chatRooms: "1人のユーザーは0以上のチャットルームを作成する"
@@ -42,4 +42,9 @@ erDiagram
         bigint mutedUserId PK "ミュートされる人"
     }
 
+```
+
+## ER図(ゲーム)
+```mermaid
+erDiagram
 ```

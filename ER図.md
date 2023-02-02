@@ -48,5 +48,24 @@ erDiagram
 ## ER図(ゲーム)
 ```mermaid
 erDiagram
-    users
+    game }o--|{ users: "Players"
+    game {
+        bigint id PK
+        bigint p1_id FK "player 1 ID"
+        bigint p1_score
+        bigint p2_id FK "player 2 ID"
+        int p2_score
+        bigint winner FK "winner ID"
+        bool powerup
+        timestamp start_time
+    }
+    users {
+        bigint id PK
+        bigint total_games
+        bigint total_wins
+        bigint total_losses
+        bigint total_powerups
+        bigint high_score
+        bigint win_streak
+    }
 ```

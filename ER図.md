@@ -56,10 +56,11 @@ erDiagram
         bigint p1_id FK "player 1 ID"
         bigint p1_score
         bigint p2_id FK "player 2 ID"
-        int p2_score
+        bigint p2_score
         bigint winner FK "winner ID"
         bool powerup
         timestamp start_time
+        timestamp end_time
     }
     users {
         bigint id PK

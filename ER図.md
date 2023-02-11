@@ -68,7 +68,6 @@ erDiagram
         bigint total_wins
         bigint total_losses
         bigint total_powerups
-        bigint high_score
         bigint win_streak
     }
 ```

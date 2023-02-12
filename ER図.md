@@ -41,6 +41,7 @@ erDiagram
     chatMute {
         number muteUserId PK "ミュートする人"
         number mutedUserId PK "ミュートされる人"
+        timestamp mute_until "いつまでミュートされるか"
     }
 
 ```

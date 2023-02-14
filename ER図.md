@@ -35,7 +35,7 @@ erDiagram
     chatRoomMembers {
         number charRoomId PK
         number userId PK
-        boolean is_baned "バンされているか"
+        boolean isBaned "バンされているか"
     }
 
     chatMute {

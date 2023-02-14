@@ -35,7 +35,7 @@ erDiagram
     chatRoomMembers {
         number charRoomId PK
         number userId PK
-        timestamp ban_until "いつまでバンされるか"
+        boolean is_baned "バンされているか"
     }
 
     chatMute {

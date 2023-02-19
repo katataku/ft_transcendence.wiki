@@ -1,12 +1,12 @@
 ## ER図(チャット)
 ```mermaid
 erDiagram
-    users ||--o{ chatRooms: "チャットルームを作成する"
-    users ||--o{ chatMute: "ミュートされる"
-    users ||--o{ chatMute: "ミュートする"
-    users ||--o{ chatRoomMembers: "チャットルームに所属する"
-    chatRooms ||--o{ chatRoomMembers: "所属メンバー"
-    chatRooms ||--o{ message: "投稿したチャンネル"
+    users ||--o{ chat_rooms: "チャットルームを作成する"
+    users ||--o{ chat_mute: "ミュートされる"
+    users ||--o{ chat_mute: "ミュートする"
+    users ||--o{ chat_room_members: "チャットルームに所属する"
+    chat_rooms ||--o{ chat_room_members: "所属メンバー"
+    chat_rooms ||--o{ message: "投稿したチャンネル"
     users ||--o{ message: "投稿した人"
 
     users {
@@ -16,31 +16,32 @@ erDiagram
         timestamp deleted_at
     }
 
-    chatRooms {
+    chat_rooms {
         number id PK
         string name "ルーム名"
-        number created_by　FK
-        bool is_public "パブリックか"
+        number created_by FK
+        number public_id "1:public/2:private/3:protected/4:DM"
+        string password "パスワード nullable"
     }
 
     message {
         number id PK
         number userId FK "投稿したユーザ"
-        number chatRoomId FK "投稿したチャンネル"
+        number char_room_id FK "投稿したチャンネル"
         string message "投稿内容"
         number created_by "投稿時刻"
     }
 
-
-    chatRoomMembers {
-        number charRoomId PK
-        number userId PK
-        boolean isBaned "バンされているか"
+    chat_room_members {
+        number char_room_id PK "FK"
+        number user_id PK "FK"
+        boolean is_baned "バンされているか"
+        boolean is_administrator "管理者か"
     }
 
-    chatMute {
-        number muteUserId PK "ミュートする人"
-        number mutedUserId PK "ミュートされる人"
+    chat_mute {
+        number mute_user_id PK "ミュートする人"
+        number muted_user_id PK "ミュートされる人"
         timestamp mute_until "いつまでミュートされるか"
     }
 

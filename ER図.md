@@ -53,7 +53,7 @@ erDiagram
     game }o--|| users: "player 1 ID"
     game }o--|| users: "player 2 ID"
     game }o--|| users: "winner ID"
-    game {
+    match_list {
         bigint id PK
         bigint p1_id FK "player 1 ID"
         bigint p1_score

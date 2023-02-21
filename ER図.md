@@ -64,7 +64,7 @@ erDiagram
         timestamp start_time
         timestamp end_time
     }
-    users {
+    player {
         bigint id PK
         bigint total_games
         bigint total_wins

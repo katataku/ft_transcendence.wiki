@@ -54,22 +54,22 @@ erDiagram
     match_list }o--|| player: "player 2 ID"
     match_list }o--|| player: "winner ID"
     match_list {
-        bigint id PK
-        bigint p1_id FK "player 1 ID"
-        bigint p1_score
-        bigint p2_id FK "player 2 ID"
-        bigint p2_score
-        bigint winner FK "winner ID"
-        bool powerup
+        number id PK
+        number p1_id FK "player 1 ID"
+        number p1_score
+        number p2_id FK "player 2 ID"
+        number p2_score
+        number winner FK "winner ID"
+        boolean powerup
         timestamp start_time
         timestamp end_time
     }
     player {
-        bigint id PK
-        bigint matches
-        bigint wins
-        bigint losses
-        bigint powerups
-        bigint win_streak
+        number id PK
+        number matches
+        number wins
+        number losses
+        number powerups
+        number win_streak
     }
 ```

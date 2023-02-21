@@ -66,10 +66,10 @@ erDiagram
     }
     player {
         bigint id PK
-        bigint total_games
-        bigint total_wins
-        bigint total_losses
-        bigint total_powerups
+        bigint matches
+        bigint wins
+        bigint losses
+        bigint powerups
         bigint win_streak
     }
 ```

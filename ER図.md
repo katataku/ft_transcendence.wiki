@@ -55,7 +55,6 @@ erDiagram
     match_list }o--|| player: "winner ID"
     match_list {
         number id PK
-        string user_name
         number p1_id FK "player 1 ID"
         number p1_score
         number p2_id FK "player 2 ID"
@@ -67,6 +66,7 @@ erDiagram
     }
     player {
         number id PK
+        string user_name
         number matches
         number wins
         number losses

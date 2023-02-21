@@ -50,9 +50,9 @@ erDiagram
 ## ER図(ゲーム)
 ```mermaid
 erDiagram
-    match_list }o--|| users: "player 1 ID"
-    match_list }o--|| users: "player 2 ID"
-    match_list }o--|| users: "winner ID"
+    match_list }o--|| player: "player 1 ID"
+    match_list }o--|| player: "player 2 ID"
+    match_list }o--|| player: "winner ID"
     match_list {
         bigint id PK
         bigint p1_id FK "player 1 ID"

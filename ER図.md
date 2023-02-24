@@ -56,13 +56,9 @@ erDiagram
     match_list {
         number id PK
         number p1_id FK "player 1 ID"
-        number p1_score
         number p2_id FK "player 2 ID"
-        number p2_score
         number winner FK "winner ID"
         boolean powerup
-        timestamp start_time
-        timestamp end_time
     }
     player {
         number id PK

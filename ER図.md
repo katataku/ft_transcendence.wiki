@@ -55,8 +55,8 @@ erDiagram
     match_list }o--|| player: "winner ID"
     match_list {
         number id PK
-        number p1_id FK "player 1 ID"
-        number p2_id FK "player 2 ID"
+        number p1 FK "player 1 ID"
+        number p2 FK "player 2 ID"
         number winner FK "winner ID"
         boolean powerup
     }

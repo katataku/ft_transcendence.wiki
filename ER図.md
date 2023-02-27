@@ -35,7 +35,7 @@ erDiagram
     chat_room_members {
         number char_room_id PK "FK"
         number user_id PK "FK"
-        boolean is_baned "バンされているか"
+        timestamp ban_until "いつまでバンされているか"
         boolean is_administrator "管理者か"
     }
 

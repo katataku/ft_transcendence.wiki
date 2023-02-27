@@ -20,7 +20,7 @@ erDiagram
         number id PK
         string name "ルーム名"
         number created_by FK
-        number public_id "public/private/protected/DM"
+        string public_id "public/private/protected/DM"
         string password "パスワード nullable"
     }
 

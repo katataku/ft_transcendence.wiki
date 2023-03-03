@@ -2,8 +2,8 @@
 ```mermaid
 erDiagram
     users ||--o{ chat_rooms: "チャットルームを作成する"
-    users ||--o{ chat_mute: "ミュートされる"
-    users ||--o{ chat_mute: "ミュートする"
+    users ||--o{ chat_block: "blockされる"
+    users ||--o{ chat_block: "blockする"
     users ||--o{ chat_room_members: "チャットルームに所属する"
     chat_rooms ||--o{ chat_room_members: "所属メンバー"
     chat_rooms ||--o{ message: "投稿したチャンネル"
@@ -39,10 +39,10 @@ erDiagram
         boolean is_administrator "管理者か"
     }
 
-    chat_mute {
-        number mute_user_id PK "ミュートする人"
-        number muted_user_id PK "ミュートされる人"
-        timestamp mute_until "いつまでミュートされるか"
+    chat_block {
+        number block_user_id PK "blockする人"
+        number blocked_user_id PK "blockされる人"
+        timestamp block_until "いつまでblockされるか"
     }
 
 ```

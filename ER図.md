@@ -1,11 +1,13 @@
 ## ER図(チャット)
 ```mermaid
 erDiagram
-    users ||--o{ chat_rooms: "チャットルームを作成する"
     users ||--o{ chat_block: "blockされる"
     users ||--o{ chat_block: "blockする"
+    users ||--o{ chat_rooms: "チャットルームを作成する"
     users ||--o{ chat_room_members: "チャットルームに所属する"
     chat_rooms ||--o{ chat_room_members: "所属メンバー"
+    users ||--o{ dm_members: "DMに所属する"
+    chat_rooms ||--|| dm_members: "所属メンバー"
     chat_rooms ||--o{ message: "投稿したチャンネル"
     users ||--o{ message: "投稿した人"
 
@@ -37,6 +39,12 @@ erDiagram
         number user_id PK "FK"
         timestamp ban_until "いつまでバンされているか"
         boolean is_administrator "管理者か"
+    }
+
+    dm_members {
+        number user_id_1 PK "FK 参加者１"
+        number user_id_2 PK "FK 参加者2"
+        number char_room_id FK "unique"
     }
 
     chat_block {

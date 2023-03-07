@@ -6,10 +6,8 @@ erDiagram
     users ||--o{ chat_rooms: "チャットルームを作成する"
     users ||--o{ chat_room_members: "チャットルームに所属する"
     chat_rooms ||--o{ chat_room_members: "所属メンバー"
-    users ||--o{ dm_members: "DMに所属する"
     chat_rooms ||--|| dm_members: "所属メンバー"
-    chat_rooms ||--o{ message: "投稿したチャンネル"
-    users ||--o{ message: "投稿した人"
+    users ||--o{ dm_members: "DMに所属する"
 
     users {
         number id PK
@@ -26,13 +24,6 @@ erDiagram
         string password "パスワード nullable"
     }
 
-    message {
-        number id PK
-        number userId FK "投稿したユーザ"
-        number char_room_id FK "投稿したチャンネル"
-        string message "投稿内容"
-        number created_by "投稿時刻"
-    }
 
     chat_room_members {
         number char_room_id PK "FK"
@@ -54,6 +45,22 @@ erDiagram
     }
 
 ```
+
+<!-- this is a comment. -->
+<!-- 
+Messageは実装しないので、非表示
+
+    chat_rooms ||--o{ message: "投稿したチャンネル"
+    users ||--o{ message: "投稿した人"
+
+    message {
+        number id PK
+        number userId FK "投稿したユーザ"
+        number char_room_id FK "投稿したチャンネル"
+        string message "投稿内容"
+        number created_by "投稿時刻"
+    }
+-->
 
 ## ER図(ゲーム)
 ```mermaid

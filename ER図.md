@@ -89,7 +89,7 @@ erDiagram
 ## ER図(2FA)
 ```mermaid
 erDiagram
-   users ||--o{ user-2FA: has
+   users ||--o{ user-2FA: id
    users {
         number id PK
         string name "ユーザー名"

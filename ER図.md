@@ -85,21 +85,3 @@ erDiagram
         number win_streak
     }
 ```
-
-## ER図(2FA)
-```mermaid
-erDiagram
-   users ||--o{ user-2FA: id
-   users {
-        number id PK
-        string name "ユーザー名"
-        timestamp created_at
-        timestamp deleted_at
-    }
-
-    user-2FA {
-        Integer id PK
-        String secret
-        Integer user_id FK
-    }
-```

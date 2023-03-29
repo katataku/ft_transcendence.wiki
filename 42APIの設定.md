@@ -1,5 +1,6 @@
-intraのsettings => api => resister a new app => 必要項目 { name: 適当, redirect url : http://localhost:3000/callback } (残りは空欄でOK) => .envに
-
+intraの`Settings` => `api` => `RESISTER A NEW APP` => 必要項目 { name: 適当, redirect url : http://localhost:3000/callback } (残りは空欄でOK) => `.env`に
+```
 FT_API_CLIENT_ID=u-s4t2ud-ba0d793ef.....
 FT_API_CLIENT_SECRET=s-s4t2ud-8c.....
+```
 を設定。

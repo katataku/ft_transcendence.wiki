@@ -23,3 +23,4 @@ Google Authenticatorでは以下の仕組みでワンタイムパスワードを
 - 秘密鍵（QRコードでサーバーと共有する）
 - 時刻
 
+[使い方画像](https://www.hack-cafe.net/google-authenticator/)
